@@ -1,0 +1,582 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo de Personalizar - App Oficial</title>
+    <style>
+        :root {
+            --cor-principal: #4a0e0e; /* Tom vinho da sua logo */
+            --cor-fundo: #fdfaf9;
+            --cor-texto: #333;
+            --branco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body { background-color: var(--cor-fundo); color: var(--cor-texto); line-height: 1.6; }
+
+        /* Cabeçalho com Logo */
+        header {
+            background: var(--branco);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-img {
+            max-width: 180px;
+            border-radius: 50%;
+            border: 3px solid var(--cor-principal);
+        }
+
+        /* Menu de Navegação */
+        nav {
+            background-color: var(--cor-principal);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        .menu-item { position: relative; }
+
+        .menu-item > a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .menu-item:hover > a { background: rgba(255,255,255,0.2); }
+
+        /* Submenus */
+        .submenu {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            list-style: none;
+        }
+
+        .menu-item:hover .submenu { display: block; }
+
+        .submenu li a {
+            padding: 12px 20px;
+            display: block;
+            text-decoration: none;
+            color: var(--cor-texto);
+            border-bottom: 1px solid #eee;
+        }
+
+        .submenu li a:hover { background: #f8f8f8; color: var(--cor-principal); }
+
+        /* Vitrine de Produtos */
+        .container { max-width: 1100px; margin: 30px auto; padding: 20px; }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #fff;
+            padding: 10px;
+        }
+
+        .card h3 { margin: 15px 0 5px; color: var(--cor-principal); }
+
+        /* Cores de Camisetas */
+        .cores-box { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
+        .cor { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #ccc; }
+
+        .btn-comprar {
+            background: var(--cor-principal);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-comprar:hover { opacity: 0.9; transform: scale(1.05); }
+
+        /* Checkout PIX */
+        .checkout {
+            background: #fff;
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid var(--cor-principal);
+            text-align: center;
+        }
+
+        .chave-pix {
+            background: #eee;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            display: inline-block;
+            border-radius: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* Rodapé de Contato */
+        footer {
+            background: #fff;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            margin-top: 50px;
+        }
+
+        .contatos { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+
+        .link-contato {
+            text-decoration: none;
+            color: var(--cor-texto);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+        }
+
+        .icon { width: 30px; height: 30px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://i.ibb.co/v4S6tPZ/logo-tempo.jpg" alt="Tempo de Personalizar" class="logo-img">
+        <h2>Tempo de Personalizar</h2>
+    </header>
+
+    <nav>
+        <ul class="menu">
+            <li class="menu-item"><a href="#">INÍCIO</a></li>
+            <li class="menu-item">
+                <a href="#">CANECAS ▾</a>
+                <ul class="submenu">
+                    <li><a href="#">Tradicionais (Brancas)</a></li>
+                    <li><a href="#">Alça de Coração</a></li>
+                    <li><a href="#">Canecas Coloridas</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">CAMISETAS ▾</a>
+                <ul class="submenu">
+                    <li><a href="#">Branca Tradicional</a></li>
+                    <li><a href="#">Vermelha / Azul</a></li>
+                    <li><a href="#">Amarela / Rosa / Lilás</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="#">AZULEJOS</a>
+            </li>
+            <li class="menu-item">
+                <a href="#">POLAROIDES</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="grid-produtos">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1577937927133-66ef06ac9f56?q=80&w=400" alt="Caneca">
+                <h3>Caneca Personalizada</h3>
+                <p>Branca - Alta Qualidade</p>
+                <button class="btn-comprar">Comprar agora</button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=400" alt="Camiseta">
+                <h3>Camiseta Sublimação</h3>
+                <div class="cores-box">
+                    <div class="cor" style="background: white;"></div>
+                    <div class="cor" style="background: red;"></div>
+                    <div class="cor" style="background: blue;"></div>
+                    <div class="cor" style="background: yellow;"></div>
+                    <div class="cor" style="background: pink;"></div>
+                    <div class="cor" style="background: #c8a2c8;"></div>
+                </div>
+                <button class="btn-comprar">Escolher Cor</button>
+            </div>
+        </div>
+
+        <div class="checkout">
+            <h3>Finalizar Pedido via PIX</h3>
+            <p>Copie a chave abaixo para pagar:</p>
+            <div class="chave-pix">07959544689</div>
+            <br>
+            <button class="btn-comprar" onclick="alert('Pedido iniciado! Chame no WhatsApp para enviar sua arte.')">CONFIRMAR PAGAMENTO</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="contatos">
+            <h3>Atendimento Especializado</h3>
+            <a href="https://wa.me/5547984140908" class="link-contato">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="icon"> (47) 98414-0908
+            </a>
+            <a href="https://wa.me/5547992597897" class="link-contato">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="icon"> (47) 99259-7897
+            </a>
+            <a href="https://instagram.com/tempodepersonalizaroficial" class="link-contato">
+                <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" class="icon"> @tempodepersonalizaroficial
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo de Personalizar | App Oficial</title>
+    <style>
+        :root { --dourado: #d4af37; --preto: #1a1a1a; --branco: #ffffff; --cinza-claro: #f4f4f4; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background-color: var(--branco); }
+
+        /* Header e Menu */
+        header { background: var(--preto); color: white; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav { background: var(--cinza-claro); display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
+        
+        .menu-item { position: relative; padding: 15px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        .submenu { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ddd; min-width: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .menu-item:hover .submenu { display: block; }
+        .submenu a { display: block; padding: 10px; text-decoration: none; color: #333; border-bottom: 1px solid #eee; }
+        .submenu a:hover { background: var(--cinza-claro); color: var(--dourado); }
+
+        /* Vitrine */
+        .container { max-width: 1100px; margin: 20px auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #eee; border-radius: 8px; text-align: center; padding: 15px; transition: 0.3s; }
+        .card img { width: 100%; height: auto; margin-bottom: 10px; }
+        .btn-add { background: #28a745; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 5px; }
+
+        /* Carrinho Lateral */
+        #carrinho { position: fixed; right: -350px; top: 0; width: 300px; height: 100%; background: white; box-shadow: -2px 0 5px rgba(0,0,0,0.2); transition: 0.3s; padding: 20px; z-index: 1001; }
+        #carrinho.ativo { right: 0; }
+        .fechar-cart { cursor: pointer; color: red; font-weight: bold; }
+
+        /* Finalização */
+        .checkout-container { display: none; padding: 40px; max-width: 600px; margin: auto; }
+        .input-group { margin-bottom: 15px; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tempo de Personalizar</h1>
+    <p>A arte de presentear quem você ama</p>
+</header>
+
+<nav>
+    <div class="menu-item">CANECAS
+        <div class="submenu">
+            <a href="#">Caneca Alça Coração</a>
+            <a href="#">Caneca Colorida</a>
+            <a href="#">Caneca Interior Colorido</a>
+            <a href="#">Caneca Mágica</a>
+        </div>
+    </div>
+    <div class="menu-item">CAMISETAS
+        <div class="submenu">
+            <a href="#">Camiseta Branca</a>
+            <a href="#">Camiseta Colorida</a>
+            <a href="#">Camiseta Regata</a>
+            <a href="#">Baby Look</a>
+        </div>
+    </div>
+    <div class="menu-item">POLARO
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo de Personalizar | App Oficial</title>
+    <style>
+        :root { --dourado: #d4af37; --preto: #1a1a1a; --branco: #ffffff; --cinza-claro: #f4f4f4; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background-color: var(--branco); }
+
+        /* Header e Menu */
+        header { background: var(--preto); color: white; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav { background: var(--cinza-claro); display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
+        
+        .menu-item { position: relative; padding: 15px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        .submenu { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ddd; min-width: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .menu-item:hover .submenu { display: block; }
+        .submenu a { display: block; padding: 10px; text-decoration: none; color: #333; border-bottom: 1px solid #eee; }
+        .submenu a:hover { background: var(--cinza-claro); color: var(--dourado); }
+
+        /* Vitrine */
+        .container { max-width: 1100px; margin: 20px auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #eee; border-radius: 8px; text-align: center; padding: 15px; transition: 0.3s; }
+        .card img { width: 100%; height: auto; margin-bottom: 10px; }
+        .btn-add { background: #28a745; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 5px; }
+
+        /* Carrinho Lateral */
+        #carrinho { position: fixed; right: -350px; top: 0; width: 300px; height: 100%; background: white; box-shadow: -2px 0 5px rgba(0,0,0,0.2); transition: 0.3s; padding: 20px; z-index: 1001; }
+        #carrinho.ativo { right: 0; }
+        .fechar-cart { cursor: pointer; color: red; font-weight: bold; }
+
+        /* Finalização */
+        .checkout-container { display: none; padding: 40px; max-width: 600px; margin: auto; }
+        .input-group { margin-bottom: 15px; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tempo de Personalizar</h1>
+    <p>A arte de presentear quem você ama</p>
+</header>
+
+<nav>
+    <div class="menu-item">CANECAS
+        <div class="submenu">
+            <a href="#">Caneca Alça Coração</a>
+            <a href="#">Caneca Colorida</a>
+            <a href="#">Caneca Interior Colorido</a>
+            <a href="#">Caneca Mágica</a>
+        </div>
+    </div>
+    <div class="menu-item">CAMISETAS
+        <div class="submenu">
+            <a href="#">Camiseta Branca</a>
+            <a href="#">Camiseta Colorida</a>
+            <a href="#">Camiseta Regata</a>
+            <a href="#">Baby Look</a>
+        </div>
+    </div>
+    <div class="menu-item">POLARO
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo de Personalizar | App Oficial</title>
+    <style>
+        :root { --dourado: #d4af37; --preto: #1a1a1a; --branco: #ffffff; --cinza-claro: #f4f4f4; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background-color: var(--branco); }
+
+        /* Header e Menu */
+        header { background: var(--preto); color: white; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav { background: var(--cinza-claro); display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
+        
+        .menu-item { position: relative; padding: 15px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        .submenu { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ddd; min-width: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .menu-item:hover .submenu { display: block; }
+        .submenu a { display: block; padding: 10px; text-decoration: none; color: #333; border-bottom: 1px solid #eee; }
+        .submenu a:hover { background: var(--cinza-claro); color: var(--dourado); }
+
+        /* Vitrine */
+        .container { max-width: 1100px; margin: 20px auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #eee; border-radius: 8px; text-align: center; padding: 15px; transition: 0.3s; }
+        .card img { width: 100%; height: auto; margin-bottom: 10px; }
+        .btn-add { background: #28a745; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 5px; }
+
+        /* Carrinho Lateral */
+        #carrinho { position: fixed; right: -350px; top: 0; width: 300px; height: 100%; background: white; box-shadow: -2px 0 5px rgba(0,0,0,0.2); transition: 0.3s; padding: 20px; z-index: 1001; }
+        #carrinho.ativo { right: 0; }
+        .fechar-cart { cursor: pointer; color: red; font-weight: bold; }
+
+        /* Finalização */
+        .checkout-container { display: none; padding: 40px; max-width: 600px; margin: auto; }
+        .input-group { margin-bottom: 15px; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tempo de Personalizar</h1>
+    <p>A arte de presentear quem você ama</p>
+</header>
+
+<nav>
+    <div class="menu-item">CANECAS
+        <div class="submenu">
+            <a href="#">Caneca Alça Coração</a>
+            <a href="#">Caneca Colorida</a>
+            <a href="#">Caneca Interior Colorido</a>
+            <a href="#">Caneca Mágica</a>
+        </div>
+    </div>
+    <div class="menu-item">CAMISETAS
+        <div class="submenu">
+            <a href="#">Camiseta Branca</a>
+            <a href="#">Camiseta Colorida</a>
+            <a href="#">Camiseta Regata</a>
+            <a href="#">Baby Look</a>
+        </div>
+    </div>
+    <div class="menu-item">POLARO
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo de Personalizar | App Oficial</title>
+    <style>
+        :root { --dourado: #d4af37; --preto: #1a1a1a; --branco: #ffffff; --cinza-claro: #f4f4f4; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background-color: var(--branco); }
+
+        /* Header e Menu */
+        header { background: var(--preto); color: white; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav { background: var(--cinza-claro); display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
+        
+        .menu-item { position: relative; padding: 15px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        .submenu { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ddd; min-width: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .menu-item:hover .submenu { display: block; }
+        .submenu a { display: block; padding: 10px; text-decoration: none; color: #333; border-bottom: 1px solid #eee; }
+        .submenu a:hover { background: var(--cinza-claro); color: var(--dourado); }
+
+        /* Vitrine */
+        .container { max-width: 1100px; margin: 20px auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #eee; border-radius: 8px; text-align: center; padding: 15px; transition: 0.3s; }
+        .card img { width: 100%; height: auto; margin-bottom: 10px; }
+        .btn-add { background: #28a745; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 5px; }
+
+        /* Carrinho Lateral */
+        #carrinho { position: fixed; right: -350px; top: 0; width: 300px; height: 100%; background: white; box-shadow: -2px 0 5px rgba(0,0,0,0.2); transition: 0.3s; padding: 20px; z-index: 1001; }
+        #carrinho.ativo { right: 0; }
+        .fechar-cart { cursor: pointer; color: red; font-weight: bold; }
+
+        /* Finalização */
+        .checkout-container { display: none; padding: 40px; max-width: 600px; margin: auto; }
+        .input-group { margin-bottom: 15px; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tempo de Personalizar</h1>
+    <p>A arte de presentear quem você ama</p>
+</header>
+
+<nav>
+    <div class="menu-item">CANECAS
+        <div class="submenu">
+            <a href="#">Caneca Alça Coração</a>
+            <a href="#">Caneca Colorida</a>
+            <a href="#">Caneca Interior Colorido</a>
+            <a href="#">Caneca Mágica</a>
+        </div>
+    </div>
+    <div class="menu-item">CAMISETAS
+        <div class="submenu">
+            <a href="#">Camiseta Branca</a>
+            <a href="#">Ca<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo de Personalizar | App Oficial</title>
+    <style>
+        :root { --dourado: #d4af37; --preto: #1a1a1a; --branco: #ffffff; --cinza-claro: #f4f4f4; }
+        body { font-family: 'Arial', sans-serif; margin: 0; background-color: var(--branco); }
+
+        /* Header e Menu */
+        header { background: var(--preto); color: white; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav { background: var(--cinza-claro); display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
+        
+        .menu-item { position: relative; padding: 15px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        .submenu { display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ddd; min-width: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .menu-item:hover .submenu { display: block; }
+        .submenu a { display: block; padding: 10px; text-decoration: none; color: #333; border-bottom: 1px solid #eee; }
+        .submenu a:hover { background: var(--cinza-claro); color: var(--dourado); }
+
+        /* Vitrine */
+        .container { max-width: 1100px; margin: 20px auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #eee; border-radius: 8px; text-align: center; padding: 15px; transition: 0.3s; }
+        .card img { width: 100%; height: auto; margin-bottom: 10px; }
+        .btn-add { background: #28a745; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 5px; }
+
+        /* Carrinho Lateral */
+        #carrinho { position: fixed; right: -350px; top: 0; width: 300px; height: 100%; background: white; box-shadow: -2px 0 5px rgba(0,0,0,0.2); transition: 0.3s; padding: 20px; z-index: 1001; }
+        #carrinho.ativo { right: 0; }
+        .fechar-cart { cursor: pointer; color: red; font-weight: bold; }
+
+        /* Finalização */
+        .checkout-container { display: none; padding: 40px; max-width: 600px; margin: auto; }
+        .input-group { margin-bottom: 15px; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tempo de Personalizar</h1>
+    <p>A arte de presentear quem você ama</p>
+</header>
+
+<nav>
+    <div class="menu-item">CANECAS
+        <div class="submenu">
+            <a href="#">Caneca Alça Coração</a>
+            <a href="#">Caneca Colorida</a>
+            <a href="#">Caneca Interior Colorido</a>
+            <a href="#">Caneca Mágica</a>
+        </div>
+    </div>
+    <div class="menu-item">CAMISETAS
+        <div class="submenu">
+            <a href="#">Camiseta Branca</a>
+            <a href="#">Camiseta Colorida</a>
+            <a href="#">Camiseta Regata</a>
+            <a href="#">Baby Look</a>
+        </div>
+    </div>
+    <div class="menu-item">POLARO
+miseta Colorida</a>
+            <a href="#">Camiseta Regata</a>
+            <a href="#">Baby Look</a>
+        </div>
+    </div>
+    <div class="menu-item">POLARO
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
+  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
+  <script src="game.js"></script> <!-- state, loop, boot -->
+
+</body>
+</html>
